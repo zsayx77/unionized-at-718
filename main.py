@@ -1,4 +1,8 @@
-"""Alarm-clock excuse entry: writes one funny line to /output/entry.txt."""
+"""Alarm-clock excuse entry: writes one funny line to /output/entry.txt.
+
+The line escalates on concrete clock detail (7:00 ring, 7:09 snooze,
+7:18 thrown at the wall) and lands on the union twist.
+"""
 
 import os
 
@@ -8,13 +12,21 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the gate: one English line, 1 to 200 characters."""
+    cleaned = line.strip()
+    assert cleaned == line
+    assert "\n" not in cleaned and "\r" not in cleaned
+    assert 1 <= len(cleaned) <= 200, len(cleaned)
+    return cleaned
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    line = validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+        fh.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
